@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do list</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to left bottom, green, yellow);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form{
+            background-color: rgb(250, 234, 5);
+            position: absolute;
+            border: 1px solid black;
+            border-radius: 8px;
+            top: 30%;
+            box-shadow: 0px 4px 9px 4px black;
+        }
+        #input{
+            padding: 8px;
+            border: 1px solid rgb(30, 78, 209);
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: cursive;
+            font-size: 20px;
+        }
+        .input::placeholder{
+            color: lightgrey;
+        }
+
+        .list{
+            padding: 0;
+            margin: 0;
+        }
+
+        .list li{
+            list-style: none;
+            padding: 17px;
+            border:  1px dotted black;
+            font-family: cursive;
+            position: relative;
+            border-radius: 8px;
+        }
+
+        .list li .fa-trash{
+            color: rgb(255, 1, 1);
+            position: absolute;
+            right: 7%;
+            cursor: pointer;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .list li .fa-square-check{
+            color: green;
+            position: absolute;
+            right: 13%;
+            cursor: pointer;
+            top: 50%;
+            transform: translateY(-50%);
+        
+        }
+
+        .list li.checked{
+            color:  rgb(71, 71, 71);
+            text-decoration: line-through;
+        }
+
+        .list li.checked .fa-square-check{
+            color: rgb(71, 71, 71);
+        }
+    </style>
+</head>
+
+<body>
+    <form class="form">
+        <input type="text" name="todolist" id="input" placeholder="enter item to do" autocomplete="off">
+        <ul class="list">
+            <!-- <li>BUY MILK <i class="fa-solid fa-square-check"></i><i class="fa-solid fa-trash"></i></li>
+            <li>CAALL DAVID <i class="fa-solid fa-square-check"></i><i class="fa-solid fa-trash"></i></li> -->
+        </ul>
+    </form>
+    <script>
+        const formel=document.querySelector(".form");
+        const inputel=document.querySelector("#input");
+        const ulel=document.querySelector(".list");
+        let list=JSON.parse(localStorage.getItem("list"))
+        list.forEach(task=>{
+            todolist(task)
+        })
+        formel.addEventListener("submit", (event)=>{
+            event.preventDefault();
+            todolist()
+            console.log(inputel.value)
+        })
+        function todolist(task){
+            let newtask=inputel.value;
+            if(task){
+                newtask=task.name
+            }
+            const liel=document.createElement("li");
+            if(task&&task.checked){
+                liel.classList.add("checked")
+            }
+            liel.innerText= newtask;
+            ulel.appendChild(liel)
+            inputel.value="";
+            const checkel=document.createElement("div")
+            checkel.innerHTML=`<i class="fa-solid fa-square-check"></i><i class="fa-solid fa-trash"></i>`;
+            liel.appendChild(checkel)
+            const trashel=document.createElement("div")
+            trashel.innerHTML=`<i class="fa-solid fa-trash"></i>`;
+            liel.appendChild(trashel)
+
+            checkel.addEventListener("click", ()=>{
+                liel.classList.toggle("checked")
+                updatelocalstorage()
+            })
+            trashel.addEventListener("click", ()=>{
+                liel.remove()
+                updatelocalstorage()
+            })
+            updatelocalstorage()
+        }
+        function updatelocalstorage(){
+            const everyliels=document.querySelectorAll("li")
+            list=[]
+            everyliels.forEach(liel=>{
+                list.push({
+                name:liel.childNodes[0].textContent,
+                checked:liel.classList.contains("checked"),
+            })
+        })
+        localStorage.setItem("list",JSON.stringify(list))
+    }
+    </script>
+</body>
+</html>

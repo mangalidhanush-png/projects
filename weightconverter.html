@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weight converter</title>
+        <style>
+            body{
+                background:linear-gradient(to left bottom,yellow,rgb(69, 207, 99));
+                background-repeat: no-repeat;
+                margin:0;
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }.container{
+                background-color: aquamarine;
+                margin: 30px;
+                padding: 30px;
+                border: .1px black solid;
+                border-radius: 6px;
+                box-shadow: 0 2px 3px 2px black;
+            }
+            h3{
+                font-family:cursive;
+                color: blue;
+                font-weight: 900;
+                word-spacing: 3px;
+                letter-spacing: 3px;
+            }
+            label{
+                color: blueviolet;
+                font-weight: bold;
+            }
+            input{
+                padding: 6px;
+                color: black;
+                text-shadow: 6px;
+                font-weight: 800;
+            }
+            .kgwt{
+                color: brown;
+                text-align: left;
+                margin-left:10px ;
+                font-weight: 800
+            }
+            .output{
+                color: rgb(253, 0, 0);
+                text-align: left;
+                margin-left:10px ;
+                font-weight: 800
+            }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <h3>WEIGHT CONVERTER</h3>
+        <label for="POUNDS">POUNDS : </label>
+        <input type="number" id="number"><br><br>
+        <!-- <button onclick="calculate()">calculate</button> -->
+        <p class="output"></p>
+    </div>
+    <script>
+        const input=document.getElementById("number");
+        /*const input=parseFloat(document.getElementById("number").value);*/
+        const output=document.getElementsByClassName("output")[0];
+        function calculate(){
+            if(input.value<=0||isNaN(input.value)){
+                console.log("enter valid input")
+                output.innerText="enter the valid input"
+            }else{
+                let result=(input.value/2.2).toFixed(2);
+                output.innerText="your weight in KG is : "+result;
+            }
+            /*if(input>=1){
+                let result=input/2.2;
+                console.log(result);
+                output.innerText=result;
+            }else{
+                output.innerText="ENTER THE VALID INPUT"
+            }*/
+        }
+        input.addEventListener("input",calculate)
+    </script>
+</body>
+</html>

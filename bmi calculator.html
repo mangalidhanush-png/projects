@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bmi calculator</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            background: linear-gradient(to left bottom, lightgreen, lightblue);
+            font-family: cursive;
+        }
+        .container{
+            
+            background-color: rgb(203, 236, 177);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgb(64, 64, 68);
+        }
+        .number{
+            margin: 3px;
+            height: 20px;
+            width: 400px;
+        }
+        .input{
+            margin: auto;
+        }
+        button{
+            align-items: center;
+            height: 30px;
+            width: 400px;
+            margin: 6px;
+            background-color: rgb(74, 235, 34);
+            color: rgb(0, 0, 0);
+            font-weight: 600;
+            box-shadow: 0 0px 4px black;
+            cursor: pointer;
+        }
+        button:hover{
+            transition:all 300ms ease;
+            box-shadow: 0 0 3px rgb(126, 120, 120);
+        }
+        #w{
+            align-items: center;
+            text-align: center;
+            font-family:cursive;
+        }
+    </style>
+</head>
+
+<body>
+        <div class="container">
+            <h3>BODY MASS INDEX (BMI) CALCULATOR</h3>
+            <p id="height" class="input">Enter your height (cm) :</p> 
+            <input type="number" class="number" id="heightinp">
+            <p id="weight" class="input">Enter your weight (kg) :</p>
+            <input type="number" class="number" id="weightinp">
+            <button type="submit" onclick="calbmi()">Compute BMI</button>
+            <input type="number" readonly class="number" id="output" >
+            <p id="w">Weight Condition: </p>
+        </div>
+
+        <script>
+            function calbmi(){
+                const heightinpel=parseFloat(document.getElementById("heightinp").value);
+                const weightinpel=parseFloat(document.getElementById("weightinp").value);
+                const calculatedbmi=document.getElementById("output")
+                const check=document.getElementById("w")
+                const outcome=weightinpel/(heightinpel/100)**2
+                console.log(outcome)
+                calculatedbmi.value=outcome.toFixed(3)
+                if(outcome<=18.5){
+                    console.log("underweight")
+                    check.innerText="Weight Condition:  Underweight"
+                }else if(outcome>=18.5 && outcome<=24.9){
+                    console.log("normal weight")
+                    check.innerText="Weight Condition: Normalweight"
+                }else if(outcome>=24.9 && outcome<=29.9){
+                    console.log("overweight")
+                    check.innerText="Weight Condition:  Overweight"
+                }else if(outcome>=30){
+                    console.log("obesity")
+                    check.innerText="Weight Condition: Obesity"
+                }else{
+                    check.innerText="Enter Your details"
+                }
+            }
+            
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dark toggle</title>
+    <style>
+        body{
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            transition: 1s;
+        }
+        .input{
+            visibility: hidden;
+        }
+        .label{
+            position: absolute;
+            width: 80px;
+            height: 40px;
+            background-color: rgb(206, 224, 224);
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .circle{
+            width: 30px;
+            background-color: rgb(255, 255, 255);
+            height: 36px;
+            border-radius: 50%;
+            top: 2px;
+            position: absolute;
+            left: 2px;
+            animation: toggleoff .4s linear forwards;
+        }
+        .input:checked+ .label{
+            background-color: aquamarine;
+        }
+        .input:checked+ .label .circle{
+            animation: toggleon .4s linear forwards;
+            background-color: black;
+        }
+        @keyframes toggleon {
+            0%{
+                transform: translateX(0);
+            }
+            100%{
+                transform: translateX(40px);
+            }
+        }
+        @keyframes toggleoff {
+            0%{
+                transform: translateX(40px);
+            }
+            100%{
+                transform: translateX(0);
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="dark-mode" class="input">
+    <label for="dark-mode" class="label">
+        <div class="circle"></div>
+    </label>
+    <script>
+        const inputel=document.querySelector(".input");
+        const bodyel=document.body;
+
+        inputel.checked=localStorage.getItem("mode");
+        updatebody()
+        function updatebody(){
+            if(inputel.checked){
+                bodyel.style.background="black";
+
+            }else{
+                bodyel.style.background="white";
+            }
+        }
+
+        inputel.addEventListener("input",()=>{
+            updatebody();
+            updatelocalstorage()
+        });
+
+        function updatelocalstorage(){
+            localStorage.setItem("mode",
+            JSON.stringify(inputel.checked))
+        }
+    </script>
+</body>
+</html>
